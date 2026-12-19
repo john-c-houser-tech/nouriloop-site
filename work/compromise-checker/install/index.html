@@ -101,7 +101,7 @@
         hold off addresses that keep failing to log in. Enter means no.</li>
       <li>It installs the tool, turns on a firewall and automatic security updates, makes the SSH
         changes you agreed to, turns sleep off so a daily check isn't missed, and starts the web
-        interface. Installing takes a minute or two on most systems and about three minutes on Rocky 10.</li>
+        interface. Installing takes a minute or two on most systems and three to five minutes on Rocky 10.</li>
       <li>It gives you a link for making the first account. The link works once, within an hour. If you lose
         it or it runs out, <code>sudo /usr/local/sbin/compromise-checker-link</code> makes a new one, and
         the installer prints that command too.</li>
@@ -121,7 +121,9 @@
     <p>Each of the four systems was installed from the real download, on a new server, with and without a web
       address (using Let's Encrypt's test certificates), and then restarted to see that the tool came back.
       The line was the one above, with the installer's questions answered ahead of time. The installer was also
-      tried with a wrong hash, and refused. To check the release yourself, see the
+      tried with a wrong hash, and refused. On Omarchy, the same installer was tried on a server made Omarchy by
+      Omarchy's own setup steps, from a test build: it asked before changing anything, left the firewall, SSH
+      and sleep as they were, came back after a restart, and rebuilt itself when Python was installed again. To check the release yourself, see the
       <a href="https://github.com/john-c-houser-tech/compromise-checker/releases/tag/v0.3.0">release page</a>,
       where every file is listed with its hash, and
       <a href="https://github.com/john-c-houser-tech/compromise-checker/blob/main/docs/releasing.md">how to
