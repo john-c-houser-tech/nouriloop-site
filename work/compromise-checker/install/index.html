@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Compromise Checker — NouriLoop LLC</title>
-<meta name="description" content="How to install Compromise Checker 0.2.0 on Ubuntu 24.04 or 26.04 or Rocky Linux 9 or 10: one line to paste, and what it does.">
+<meta name="description" content="How to install Compromise Checker 0.3.0 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy: one line to paste, and what it does.">
 <link rel="canonical" href="https://nouriloop.com/work/compromise-checker/install/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NouriLoop LLC">
 <meta property="og:title" content="Install Compromise Checker — NouriLoop LLC">
-<meta property="og:description" content="How to install Compromise Checker 0.2.0 on Ubuntu 24.04 or 26.04 or Rocky Linux 9 or 10: one line to paste, and what it does.">
+<meta property="og:description" content="How to install Compromise Checker 0.3.0 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy: one line to paste, and what it does.">
 <meta property="og:url" content="https://nouriloop.com/work/compromise-checker/install/">
 <meta property="og:image" content="https://nouriloop.com/photos/moored-in-mist-1600.jpg">
 <meta property="og:image:width" content="1600">
@@ -44,7 +44,7 @@
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="/work/#checker-h">Work</a> <span aria-hidden="true">›</span> Compromise Checker</nav>
     <h1>Install Compromise Checker</h1>
-    <p class="sub">Version 0.2.0 is out.</p>
+    <p class="sub">Version 0.3.0 is out.</p>
   </div>
 </div>
 
@@ -57,6 +57,12 @@
         does well, and so does a spare PC.</li>
       <li><strong>Ubuntu 24.04 or 26.04, or Rocky Linux 9 or 10,</strong> on an x86 machine. Close relatives,
         such as Linux Mint, aren't supported yet, and the installer stops with a message.</li>
+      <li><strong>Or Omarchy,</strong> which is usually someone's own computer. The same line installs it there,
+        but differently: it says first what holding the servers' keys on that computer means and goes on only
+        when you type yes, answers only on that computer, leaves the firewall, updates, SSH and sleep as they
+        are, and adds Compromise Checker to Omarchy's menu. See
+        <a href="https://github.com/john-c-houser-tech/compromise-checker/blob/main/docs/install.md#on-omarchy">installing
+        on Omarchy</a>. Plain Arch Linux isn't supported as a machine for the tool.</li>
       <li><strong>At least 1 GB of memory and 5 GB of free disk.</strong> On a new 1 GB server, right after
         install, 285 to 485 MB of memory was in use on the whole machine and the install had added 430 to
         600 MB of disk. Checking servers and making PDF reports use more while they run.</li>
@@ -69,7 +75,7 @@
   <div class="wrap">
     <h2 id="line-h">The line to paste</h2>
     <p>Open a terminal on that machine and paste this, then press Enter. Click it once to select all of it.</p>
-    <pre class="cmd" id="install-line">(d=$(mktemp -d) &amp;&amp; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT &amp;&amp; curl --tlsv1.2 -fsSL https://github.com/john-c-houser-tech/compromise-checker/releases/download/v0.2.0/install.py -o &quot;$d/install.py&quot; &amp;&amp; echo &quot;55b4603a52ac69f1e46ef4c7119b5bb552e393ce517c4d9746264c26f78252de  $d/install.py&quot; | sha256sum -c - &amp;&amp; sudo python3 -I &quot;$d/install.py&quot;)</pre>
+    <pre class="cmd" id="install-line">(d=$(mktemp -d) &amp;&amp; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT &amp;&amp; curl --tlsv1.2 -fsSL https://github.com/john-c-houser-tech/compromise-checker/releases/download/v0.3.0/install.py -o &quot;$d/install.py&quot; &amp;&amp; echo &quot;6469023545021eeb9940c4386e5ceddb8772e33bd21428c85cd33635196d2e9d  $d/install.py&quot; | sha256sum -c - &amp;&amp; sudo python3 -I &quot;$d/install.py&quot;)</pre>
     <p><strong>Copy it from this page, and only from here.</strong> The line downloads the installer and checks
       it against the hash in the line. That hash is all that protects the installer, since the file comes from
       the same place as the rest of the release. So check that your browser's address bar shows
@@ -82,6 +88,7 @@
 <section aria-labelledby="then-h">
   <div class="wrap">
     <h2 id="then-h">What happens next</h2>
+    <p>On Ubuntu and Rocky Linux:</p>
     <ol>
       <li>The installer checks the release's signature before it runs anything from it. It refuses any other
         release, or one signed by anyone else.</li>
@@ -94,7 +101,7 @@
         hold off addresses that keep failing to log in. Enter means no.</li>
       <li>It installs the tool, turns on a firewall and automatic security updates, makes the SSH
         changes you agreed to, turns sleep off so a daily check isn't missed, and starts the web
-        interface. Installing takes a minute or two on most systems and about three minutes on Rocky 10.</li>
+        interface. Installing takes a minute or two on most systems and three to five minutes on Rocky 10.</li>
       <li>It gives you a link for making the first account. The link works once, within an hour. If you lose
         it or it runs out, <code>sudo /usr/local/sbin/compromise-checker-link</code> makes a new one, and
         the installer prints that command too.</li>
@@ -114,8 +121,10 @@
     <p>Each of the four systems was installed from the real download, on a new server, with and without a web
       address (using Let's Encrypt's test certificates), and then restarted to see that the tool came back.
       The line was the one above, with the installer's questions answered ahead of time. The installer was also
-      tried with a wrong hash, and refused. To check the release yourself, see the
-      <a href="https://github.com/john-c-houser-tech/compromise-checker/releases/tag/v0.2.0">release page</a>,
+      tried with a wrong hash, and refused. On Omarchy, the same installer was tried on a server made Omarchy by
+      Omarchy's own setup steps, from a test build: it asked before changing anything, left the firewall, SSH
+      and sleep as they were, came back after a restart, and rebuilt itself when Python was installed again. To check the release yourself, see the
+      <a href="https://github.com/john-c-houser-tech/compromise-checker/releases/tag/v0.3.0">release page</a>,
       where every file is listed with its hash, and
       <a href="https://github.com/john-c-houser-tech/compromise-checker/blob/main/docs/releasing.md">how to
       rebuild it</a> and compare.</p>

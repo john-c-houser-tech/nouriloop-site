@@ -69,11 +69,11 @@
       logs in over SSH, runs a small read-only collector on the server's own Python, brings the evidence back and
       analyzes it on your own machine. The tool writes nothing to the server. Open source under AGPL,
       and built for small organizations that can't afford commercial security products and
-      would rather not use a command line. Version 0.2.0 is out:
+      would rather not use a command line. Version 0.3.0 is out:
       <a href="/work/compromise-checker/install/">how to install it</a>.</p>
     <ul>
       <li><strong>What it does:</strong> checks Red Hat Enterprise Linux 9 and later (tested on
-        Rocky Linux and AlmaLinux) and Ubuntu 22.04 and later; compares each server with its own
+        Rocky Linux and AlmaLinux), Ubuntu 22.04 and later, and Arch Linux and Omarchy; compares each server with its own
         baseline; links findings that tell an attack's story; and estimates each server's chance of a
         break-in, with the evidence behind every finding and what the check
         couldn't see. Signed threat packs cover only attacks seen in the wild that leave signs on
@@ -87,7 +87,8 @@
       <li><strong>How it's tested:</strong> on throwaway servers running seven Linux images, auditd
         recorded every write by the tool's session, and the collector made none. Thirty
         scripted break-ins on Ubuntu and Rocky Linux each produced its finding, and fresh
-        servers score Low.</li>
+        servers score Low. On Arch and Omarchy the collector also wrote nothing and every planted
+        break-in was found; their fresh servers don't score Low yet.</li>
       <li><strong>How it was built:</strong> the same way as NouriLoop, with AI coding agents
         and John planning, directing and reviewing every step. More than 120 pull requests in
         its first ten days, each one reviewed before it was merged, and 60 test files that run
