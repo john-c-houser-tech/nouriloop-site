@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Compromise Checker — NouriLoop LLC</title>
-<meta name="description" content="How to install Compromise Checker 0.3.4 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy: one line to paste, and what it does.">
+<meta name="description" content="This page shows how to install Compromise Checker 0.3.4 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy—with one line of code.">
 <link rel="canonical" href="https://nouriloop.com/work/compromise-checker/install/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NouriLoop LLC">
 <meta property="og:title" content="Install Compromise Checker — NouriLoop LLC">
-<meta property="og:description" content="How to install Compromise Checker 0.3.4 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy: one line to paste, and what it does.">
+<meta property="og:description" content="This page shows how to install Compromise Checker 0.3.4 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy—with one line of code.">
 <meta property="og:url" content="https://nouriloop.com/work/compromise-checker/install/">
 <meta property="og:image" content="https://nouriloop.com/photos/moored-in-mist-1600.jpg">
 <meta property="og:image:width" content="1600">
@@ -52,22 +52,22 @@
   <div class="wrap">
     <h2 id="need-h">What you need</h2>
     <ul>
-      <li><strong>A machine of its own.</strong> It holds keys that act as an administrator on every server it
-        checks, so it shouldn't be one of them, or a machine used for anything else. A small cloud server
-        does well, and so does a spare PC.</li>
-      <li><strong>Ubuntu 24.04 or 26.04, or Rocky Linux 9 or 10,</strong> on an x86 machine. Close relatives,
-        such as Linux Mint, aren't supported yet, and the installer stops with a message.</li>
-      <li><strong>Or Omarchy,</strong> which is usually someone's own computer. The same line installs it there,
-        but differently: it says first what holding the servers' keys on that computer means and goes on only
-        when you type yes, answers only on that computer, leaves the firewall, updates, SSH and sleep as they
-        are, and adds Compromise Checker to Omarchy's menu. See
-        <a href="https://github.com/john-c-houser-tech/compromise-checker/blob/main/docs/install.md#on-omarchy">installing
-        on Omarchy</a>. Plain Arch Linux isn't supported as a machine for the tool.</li>
-      <li><strong>At least 1 GB of memory and 5 GB of free disk.</strong> On a new 1 GB server, right after
-        install, 285 to 485 MB of memory was in use on the whole machine and the install had added 430 to
-        600 MB of disk. Checking servers and making PDF reports use more while they run.</li>
-      <li><strong>An internet connection,</strong> and a login that can use <code>sudo</code>.</li>
+      <li>A machine of its own.</li>
+      <li>Ubuntu 24.04 or 26.04, or Rocky Linux 9 or 10, or Omarchy, on an x86 machine.</li>
+      <li>At least 1 GB of memory and 5 GB of free storage space.</li>
+      <li>An internet connection.</li>
+      <li>A login with <code>sudo</code> rights for each server to be checked.</li>
     </ul>
+    <p>The machine holds keys that act as an administrator on every server it checks, so it shouldn't be
+      one of those servers or a machine used for anything else. A small cloud server works well, and so
+      does a spare PC. Close relatives of the supported systems, such as Linux Mint, aren't supported yet,
+      and the installer stops with a message. Plain Arch Linux isn't supported either.</p>
+    <p>Omarchy is usually someone's own computer, so the same line installs differently there. It first
+      explains what holding the servers' keys on that computer means and goes on only when you type yes.
+      It answers only on that computer, leaves the firewall, updates, SSH and sleep settings as they are,
+      and adds Compromise Checker to Omarchy's menu. See <a href="https://github.com/john-c-houser-tech/compromise-checker/blob/main/docs/install.md#on-omarchy">installing on Omarchy</a>. On a new 1 GB server,
+      right after install, 285 to 485 MB of memory was in use on the whole machine, and the install had
+      added 430 to 600 MB of disk. Checking servers and making PDF reports use more while they run.</p>
   </div>
 </section>
 
@@ -88,7 +88,7 @@
 <section aria-labelledby="then-h">
   <div class="wrap">
     <h2 id="then-h">What happens next</h2>
-    <p>On Ubuntu and Rocky Linux:</p>
+    <p>This is what happens on Ubuntu and Rocky Linux:</p>
     <ol>
       <li>The installer checks the release's signature before it runs anything from it. It refuses any other
         release, or one signed by anyone else.</li>

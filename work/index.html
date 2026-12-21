@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work — NouriLoop LLC</title>
-<meta name="description" content="Public work by NouriLoop LLC: Compromise Checker, which looks for break-ins on Linux servers; the NouriLoop nutrition application; browser games; and library software.">
+<meta name="description" content="NouriLoop LLC's public work includes Compromise Checker, which looks for break-ins on Linux servers; the NouriLoop nutrition application; library software; and browser games.">
 <link rel="canonical" href="https://nouriloop.com/work/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NouriLoop LLC">
 <meta property="og:title" content="Work — NouriLoop LLC">
-<meta property="og:description" content="Public work by NouriLoop LLC: Compromise Checker, which looks for break-ins on Linux servers; the NouriLoop nutrition application; browser games; and library software.">
+<meta property="og:description" content="NouriLoop LLC's public work includes Compromise Checker, which looks for break-ins on Linux servers; the NouriLoop nutrition application; library software; and browser games.">
 <meta property="og:url" content="https://nouriloop.com/work/">
 <meta property="og:image" content="https://nouriloop.com/photos/moored-in-mist-1600.jpg">
 <meta property="og:image:width" content="1600">
@@ -64,15 +64,12 @@
   <div class="wrap rail">
     <h2 id="checker-h">Compromise Checker</h2>
     <div class="rail-body">
-    <p>A tool that checks Linux servers for signs of a break-in. It answers one question: has
+    <p>Compromise Checker checks Linux servers for signs of a break-in. It answers one question: has
       this server been broken into? It isn't a vulnerability scanner or a patching tool. It
       logs in over SSH, runs a small read-only collector on the server's own Python, brings the evidence back and
-      analyzes it on your own machine. The tool writes nothing to the server. Open source under AGPL,
-      and built for small organizations that can't afford commercial security products and
-      would rather not use a command line. Version 0.3.4 is out:
-      <a href="/work/compromise-checker/install/">how to install it</a>.</p>
+      analyzes it on your own machine. The tool writes nothing to the server. The software is open source under AGPL and built for organizations that can't afford commercial security products or want something they can modify. Version 0.3.4 is out, and here's <a href="/work/compromise-checker/install/">how to install it</a>.</p>
     <ul>
-      <li><strong>What it does:</strong> checks Red Hat Enterprise Linux 9 and later (tested on
+      <li><strong>What it does:</strong> It checks Red Hat Enterprise Linux 9 and later (tested on
         Rocky Linux and AlmaLinux), Ubuntu 22.04 and later, and Arch Linux and Omarchy; compares each server with its own
         baseline; links findings that tell an attack's story; and estimates each server's chance of a
         break-in, with the evidence behind every finding and what the check
@@ -82,8 +79,7 @@
         a server, so the checker knows when a server was open to one and what traces to look for,
         without a new release of the tool. An optional AI advisor explains a result, proposes whitelist rules, suggests
         better coverage and advises on remediation. The tool never runs anything the advisor suggests.</li>
-      <li><strong>What it's built on:</strong> Python, AsyncSSH, and Django for the web
-        interface; evidence encrypted with age. The advisor works with Anthropic's models or a
+      <li><strong>What it's built on:</strong> It uses Python, AsyncSSH and Django for the web interface, and encrypts evidence with age. The advisor works with Anthropic's models or a
         local model through Ollama or the like, with server names, user names, addresses and key
         fingerprints replaced by default before anything is sent.</li>
       <li><strong>How it's tested:</strong> on throwaway servers running seven Linux images, auditd
@@ -91,10 +87,7 @@
         scripted break-ins on Ubuntu and Rocky Linux each produced its finding, and fresh
         servers score Low. On Arch and Omarchy the collector also wrote nothing and every planted
         break-in was found; their fresh servers don't score Low yet.</li>
-      <li><strong>How it was built:</strong> the same way as NouriLoop, with AI coding agents
-        and John planning, directing and reviewing every step. More than 120 pull requests in
-        its first ten days, each one reviewed before it was merged, and 60 test files that run
-        on every change.</li>
+      <li><strong>How it was built:</strong> It was built like NouriLoop, with AI coding agents and John planning, directing and reviewing every step. It had more than 120 pull requests in its first ten days, each reviewed before merging, and 60 test files run on every change.</li>
       <li><strong>How to help:</strong> run it and say what happened. A note that it worked, a
         false alarm or something it missed all make it better:
         <a href="https://github.com/john-c-houser-tech/compromise-checker#how-to-help">how to help</a>.</li>
@@ -147,18 +140,18 @@
       example of how we build. It's open source under AGPL, you can try it at app.nouriloop.com,
       and anyone can run their own copy with Docker in about an hour.</p>
     <ul>
-      <li><strong>What it does:</strong> logs meals, recipes and supplement labels from a photo;
+      <li><strong>What it does:</strong> It logs meals, recipes and supplement labels from a photo;
         reads a continuous glucose monitor and shows the glucose response after each meal; turns a
         goal described in the user's own words into a measurable one, with check-ins in the
-        application, by email or by text; works in six languages.</li>
-      <li><strong>What it's built on:</strong> Symfony and PHP, MariaDB, Stripe and Twilio. The AI
+        application, by email or by text; and works in six languages.</li>
+      <li><strong>What it's built on:</strong> It uses Symfony and PHP, MariaDB, Stripe and Twilio. The AI
         provider can be swapped between Anthropic, OpenRouter and Ollama, and every AI call is
         metered.</li>
-      <li><strong>How it was built:</strong> mostly with AI coding agents, with John planning,
+      <li><strong>How it was built:</strong> It was built mostly with AI coding agents, with John planning,
         directing and reviewing every step. Since June 2026 that's more than 250 pull requests,
         each one reviewed before it was merged, and more than 180 test files that run on every
         change.</li>
-      <li><strong>How it runs:</strong> in production, operated by one person, with uptime
+      <li><strong>How it runs:</strong> It runs in production, operated by one person, with uptime
         monitoring, encrypted nightly backups kept offsite, automatic security updates, automatic
         dependency updates and a weekly vulnerability audit.</li>
     </ul>
@@ -183,16 +176,12 @@
     <div class="duo games">
     <div class="panel">
     <h2 id="cc-h">Cranky Coop</h2>
-    <p>A physics slingshot game: the raccoons ate the eggs, and the hens take it personally. Six
-      levels, hand-drawn canvas art, sound synthesized in the browser, all in one HTML file. MIT
-      license.</p>
+    <p>Cranky Coop is a physics slingshot game: raccoons ate the eggs; hens take it personally. It has six levels, hand-drawn canvas art, and browser-synthesized sound in one HTML file. MIT-licensed.</p>
     <p><a href="https://games.nouriloop.com/cranky-coop/">Play</a> · <a href="https://github.com/john-c-houser-tech/cranky-coop">Source</a></p>
     </div>
     <div class="panel">
     <h2 id="qs-h">Quiet Solitaire</h2>
-    <p>Klondike, Spider and FreeCell in one HTML file, with no ads, no accounts and no purchases.
-      Play with a mouse or entirely from the keyboard, with three hand-drawn decks. MIT
-      license.</p>
+    <p>Quiet Solitaire puts Klondike, Spider, and FreeCell in one HTML file, with no ads, accounts, or purchases. Play with a mouse or entirely from the keyboard, with three hand-drawn decks. MIT-licensed.</p>
     <p><a href="https://games.nouriloop.com/solitaire/">Play</a> · <a href="https://github.com/john-c-houser-tech/solitaire">Source</a></p>
     </div>
     </div>
@@ -205,14 +194,12 @@
   <div class="wrap rail">
     <h2 id="lib-h">Library software</h2>
     <div class="rail-body">
-    <p>Open-source tools for libraries that run the SirsiDynix Symphony library system. Both are
+    <p>These open-source tools serve libraries that run the SirsiDynix Symphony library system. Both are
       released under the GPL and are in production at Oregon library systems.</p>
     <ul>
-      <li><strong>libilsws:</strong> a PHP package for Symphony's Web Services API. Other library
+      <li><strong>libilsws</strong> is a PHP package for Symphony's Web Services API. Other library
         tools are built on it.</li>
-      <li><strong>ReLibConnectEd:</strong> an automated pipeline that loads student records from
-        school districts into the library system, so students get library accounts through their
-        schools. It validates the data, standardizes addresses to USPS format, skips records that
+      <li><strong>ReLibConnectEd</strong> automatically loads student records from school districts into the library system, so students get library accounts through their schools. It validates the data, standardizes addresses to USPS format, skips records that
         haven't changed, and emails each district a report after every run.</li>
     </ul>
     <p>A Python rewrite of ReLibConnectEd is in user acceptance testing and will be released as
