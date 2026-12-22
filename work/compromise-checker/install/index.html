@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Compromise Checker — NouriLoop LLC</title>
-<meta name="description" content="This page shows how to install Compromise Checker 0.3.5 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy—with one line of code.">
+<meta name="description" content="This page shows how to install Compromise Checker 0.3.6 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy—with one line of code.">
 <link rel="canonical" href="https://nouriloop.com/work/compromise-checker/install/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NouriLoop LLC">
 <meta property="og:title" content="Install Compromise Checker — NouriLoop LLC">
-<meta property="og:description" content="This page shows how to install Compromise Checker 0.3.5 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy—with one line of code.">
+<meta property="og:description" content="This page shows how to install Compromise Checker 0.3.6 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy—with one line of code.">
 <meta property="og:url" content="https://nouriloop.com/work/compromise-checker/install/">
 <meta property="og:image" content="https://nouriloop.com/photos/moored-in-mist-1600.jpg">
 <meta property="og:image:width" content="1600">
@@ -44,7 +44,7 @@
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="/work/#checker-h">Work</a> <span aria-hidden="true">›</span> Compromise Checker</nav>
     <h1>Install Compromise Checker</h1>
-    <p class="sub">Version 0.3.5 is out.</p>
+    <p class="sub">Version 0.3.6 is out.</p>
   </div>
 </div>
 
@@ -75,7 +75,7 @@
   <div class="wrap">
     <h2 id="line-h">The line to paste</h2>
     <p>Open a terminal on that machine and paste this, then press Enter. Click it once to select all of it.</p>
-    <pre class="cmd" id="install-line">(d=$(mktemp -d) &amp;&amp; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT &amp;&amp; curl --tlsv1.2 -fsSL https://github.com/john-c-houser-tech/compromise-checker/releases/download/v0.3.5/install.py -o &quot;$d/install.py&quot; &amp;&amp; echo &quot;8c32aa598033f0bfe060ed9cca864ffc5c310672b628d0f683733f23406dab1c  $d/install.py&quot; | sha256sum -c - &amp;&amp; sudo python3 -I &quot;$d/install.py&quot;)</pre>
+    <pre class="cmd" id="install-line">(d=$(mktemp -d) &amp;&amp; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT &amp;&amp; curl --tlsv1.2 -fsSL https://github.com/john-c-houser-tech/compromise-checker/releases/download/v0.3.6/install.py -o &quot;$d/install.py&quot; &amp;&amp; echo &quot;4235d26f2071935102d7572500987dd5e95a50f2d6d481a6c21ebc68826bf7f5  $d/install.py&quot; | sha256sum -c - &amp;&amp; sudo python3 -I &quot;$d/install.py&quot;)</pre>
     <p><strong>Copy it from this page, and only from here.</strong> The line downloads the installer and checks
       it against the hash in the line. That hash is all that protects the installer, since the file comes from
       the same place as the rest of the release. So check that your browser's address bar shows
@@ -119,15 +119,15 @@
   <div class="wrap">
     <h2 id="checked-h">How this release was checked</h2>
     <p>These checks were made with 0.3.0. The installer and Linode's form haven't
-      changed since, and one of the installer's dependencies has: 0.3.5 has a newer version of the library that the optional AI advisor uses to reach Claude.
-      Otherwise, 0.3.1 to 0.3.5 change the web interface, how it adds and connects servers, and how it scores what it finds.
+      changed since, and one of the installer's dependencies has: 0.3.5 and 0.3.6 each have a newer version of the library that the optional AI advisor uses to reach Claude.
+      Otherwise, 0.3.1 to 0.3.6 change the web interface, how it adds and connects servers, how it checks for cleared logs, and how it scores what it finds.
       Each of the four systems was installed from the real download, on a new server, with and without a web
       address (using Let's Encrypt's test certificates), and then restarted to see that the tool came back.
       The line was the one above, with the installer's questions answered ahead of time. The installer was also
       tried with a wrong hash, and refused. On Omarchy, the same installer was tried on a server made Omarchy by
       Omarchy's own setup steps, from a test build: it asked before changing anything, left the firewall, SSH
       and sleep as they were, came back after a restart, and rebuilt itself when Python was installed again. To check the release yourself, see the
-      <a href="https://github.com/john-c-houser-tech/compromise-checker/releases/tag/v0.3.5">release page</a>,
+      <a href="https://github.com/john-c-houser-tech/compromise-checker/releases/tag/v0.3.6">release page</a>,
       where every file is listed with its hash, and
       <a href="https://github.com/john-c-houser-tech/compromise-checker/blob/main/docs/releasing.md">how to
       rebuild it</a> and compare.</p>
