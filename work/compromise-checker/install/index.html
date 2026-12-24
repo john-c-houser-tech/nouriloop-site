@@ -118,17 +118,18 @@
 <section aria-labelledby="checked-h">
   <div class="wrap">
     <h2 id="checked-h">How this release was checked</h2>
-    <p>These checks were made with 0.3.0. The installer and Linode's form
-      stayed the same until 0.3.8, which changes how they download: they now refuse to be sent on to an address that isn't HTTPS, and so does the line above.
-      That change was tested by itself, and the full installation wasn't repeated on new servers.
-      Some of the installer's dependencies have changed too: 0.3.5 and 0.3.6 each have a newer version of the library that the optional AI advisor uses to reach Claude, and 0.3.7 has newer versions of the libraries for web connections and for PostgreSQL.
-      Otherwise, 0.3.1 to 0.3.8 change the web interface, how it adds and connects servers, how it checks for cleared logs and web shell commands, and how it scores what it finds.
+    <p>These checks were made with 0.3.8, the version on this page.
       Each of the four systems was installed from the real download, on a new server, with and without a web
       address (using Let's Encrypt's test certificates), and then restarted to see that the tool came back.
-      The line was 0.3.0's form of the one above, with the installer's questions answered ahead of time. The installer was also
-      tried with a wrong hash, and refused. On Omarchy, the same installer was tried on a server made Omarchy by
-      Omarchy's own setup steps, from a test build: it asked before changing anything, left the firewall, SSH
-      and sleep as they were, came back after a restart, and rebuilt itself when Python was installed again. To check the release yourself, see the
+      The line was the one above, with the installer's questions answered ahead of time. It was also tried with
+      a wrong hash, and it stopped before the installer ran.</p>
+    <p>Omarchy was last checked with 0.3.0. The installer was tried, from a test build, on a server made Omarchy by
+      Omarchy's own setup steps: it asked before changing anything, left the firewall, SSH
+      and sleep as they were, came back after a restart, and rebuilt itself when Python was installed again.
+      Linode's form wasn't tried again with 0.3.8. Since 0.3.0, the only changes to the installer and the form, besides the version and
+      its hash, are in how they download: they refuse to be sent on to an address that isn't HTTPS, and the installer gives
+      the reason when a download fails.</p>
+    <p>To check the release yourself, see the
       <a href="https://github.com/john-c-houser-tech/compromise-checker/releases/tag/v0.3.8">release page</a>,
       where every file is listed with its hash, and
       <a href="https://github.com/john-c-houser-tech/compromise-checker/blob/main/docs/releasing.md">how to
