@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install Compromise Checker — NouriLoop LLC</title>
-<meta name="description" content="This page shows how to install Compromise Checker 0.3.11 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy—with one line of code.">
+<meta name="description" content="This page shows how to install Compromise Checker 0.3.12 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy—with one line of code.">
 <link rel="canonical" href="https://nouriloop.com/work/compromise-checker/install/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NouriLoop LLC">
 <meta property="og:title" content="Install Compromise Checker — NouriLoop LLC">
-<meta property="og:description" content="This page shows how to install Compromise Checker 0.3.11 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy—with one line of code.">
+<meta property="og:description" content="This page shows how to install Compromise Checker 0.3.12 on Ubuntu 24.04 or 26.04, Rocky Linux 9 or 10, or Omarchy—with one line of code.">
 <meta property="og:url" content="https://nouriloop.com/work/compromise-checker/install/">
 <meta property="og:image" content="https://nouriloop.com/photos/moored-in-mist-1600.jpg">
 <meta property="og:image:width" content="1600">
@@ -44,7 +44,7 @@
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="/work/#checker-h">Work</a> <span aria-hidden="true">›</span> Compromise Checker</nav>
     <h1>Install Compromise Checker</h1>
-    <p class="sub">Version 0.3.11 is out. It fixes <a href="https://github.com/john-c-houser-tech/compromise-checker/releases/tag/v0.3.11">a security problem</a>, so if you have an earlier version, please update.</p>
+    <p class="sub">Version 0.3.12 is out. It fixes <a href="https://github.com/john-c-houser-tech/compromise-checker/releases/tag/v0.3.12">security problems</a>, so if you have an earlier version, please update.</p>
   </div>
 </div>
 
@@ -75,7 +75,7 @@
   <div class="wrap">
     <h2 id="line-h">The line to paste</h2>
     <p>Open a terminal on that machine and paste this, then press Enter. Click it once to select all of it.</p>
-    <pre class="cmd" id="install-line">(d=$(mktemp -d) &amp;&amp; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT &amp;&amp; curl --tlsv1.2 --proto-redir &#x27;=https&#x27; -fsSL https://github.com/john-c-houser-tech/compromise-checker/releases/download/v0.3.11/install.py -o &quot;$d/install.py&quot; &amp;&amp; echo &quot;0ef22b8632fbc606e14d86ecf0984dc948161e344f1af25f5dd5d86b1d270679  $d/install.py&quot; | sha256sum -c - &amp;&amp; sudo python3 -I &quot;$d/install.py&quot;)</pre>
+    <pre class="cmd" id="install-line">(d=$(mktemp -d) &amp;&amp; trap &#x27;rm -rf &quot;$d&quot;&#x27; EXIT &amp;&amp; curl --tlsv1.2 --proto-redir &#x27;=https&#x27; -fsSL https://github.com/john-c-houser-tech/compromise-checker/releases/download/v0.3.12/install.py -o &quot;$d/install.py&quot; &amp;&amp; echo &quot;68016a5cb3268fdcee04379b10063475de05f58efc91516fddb528a36a68065c  $d/install.py&quot; | sha256sum -c - &amp;&amp; sudo python3 -I &quot;$d/install.py&quot;)</pre>
     <p><strong>Copy it from this page, and only from here.</strong> The line downloads the installer and checks
       it against the hash in the line. That hash is all that protects the installer, since the file comes from
       the same place as the rest of the release. So check that your browser's address bar shows
@@ -118,21 +118,19 @@
 <section aria-labelledby="checked-h">
   <div class="wrap">
     <h2 id="checked-h">How this release was checked</h2>
-    <p>These checks were made with 0.3.8, and the full installation wasn't repeated on new servers for 0.3.9, 0.3.10 or 0.3.11.
-      In 0.3.9 the installer changed in two small ways, each tested by itself: it refuses a badly formed release file with a
-      clear message, and it doesn't read what comes with a redirect. The installers of 0.3.10 and 0.3.11 are the same as 0.3.9's apart
-      from the version number. The dependencies are the same in all four.
-      Each of the four systems was installed from the real download, on a new server, with and without a web
-      address (using Let's Encrypt's test certificates), and then restarted to see that the tool came back.
-      The line was 0.3.8's form of the one above, with the installer's questions answered ahead of time. It was also tried with
-      a wrong hash, and it stopped before the installer ran.</p>
+    <p>0.3.12 was installed from the real download, with the line above, on a new virtual machine for each of the
+      four systems, and then restarted to see that the tool came back. The installer's questions were answered ahead
+      of time. The line was also tried with a wrong hash, and it stopped before the installer ran.</p>
+    <p>Installing with a web address, and updating, were last checked on December 27, 2026, with a test build on new
+      servers of all four systems, using Let's Encrypt's test certificates. Since then the installer has changed in
+      one small way, tested by itself: it no longer takes a login prompt that is still starting for another program.</p>
     <p>Omarchy was last checked with 0.3.0. The installer was tried, from a test build, on a server made Omarchy by
       Omarchy's own setup steps: it asked before changing anything, left the firewall, SSH
       and sleep as they were, came back after a restart, and rebuilt itself when Python was installed again.
       Linode's form was last tried with 0.3.0 too. Since then, the only changes to the form, besides the version and
       the installer's hash, are in how it downloads: it refuses to be sent on to an address that isn't HTTPS.</p>
     <p>To check the release yourself, see the
-      <a href="https://github.com/john-c-houser-tech/compromise-checker/releases/tag/v0.3.11">release page</a>,
+      <a href="https://github.com/john-c-houser-tech/compromise-checker/releases/tag/v0.3.12">release page</a>,
       where every file is listed with its hash, and
       <a href="https://github.com/john-c-houser-tech/compromise-checker/blob/main/docs/releasing.md">how to
       rebuild it</a> and compare.</p>
